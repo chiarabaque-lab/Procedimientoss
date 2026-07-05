@@ -1,0 +1,90 @@
+--1. Agregar una provincia
+delimiter//
+create procedure agregar_provincia(in p_nombre varchar(50), in p_id_provincia int)
+begin
+insert into Provincias(nombre, id_provincia) values (p_nombre, p_id_provincia);
+end//
+delimiter;
+
+--2. Agregar una ciudad
+delimiter//
+create procedure agregar_ciudad(in ci_nombre varchar(50), in ci_id_provincia int)
+begin
+insert into Ciudades(nombre, id_provincia) values (ci_nombre, ci_id_provincia);
+end//
+delimiter;
+
+--3. Agregar un cliente
+delimiter//
+create procedure agregar_cliente(in c_nombre varchar(50), in c_id_cliente int)
+begin
+insert into Clientes(nombre, id_cliente) values (c_nombre, c_id_cliente);
+end//
+delimiter;
+
+--4. Agregar un producto
+delimiter//
+create procedure agregar_producto(in pr_nombre varchar(100), in pr_id_producto int)
+begin
+insert into Productos(nombre, id_producto) values(pr_nombre, pr_id_producto);
+end//
+delimiter;
+
+--5. Actualizar el precio de un producto
+delimiter//
+create procedure actualizar_precio(in pr_id_producto int, in precio decimal(10,2))
+begin
+update Productos 
+set precio=pr_precio
+where id_producto=pr_id_producto;
+end//
+delimiter;
+
+
+--6. Actualizar el stock de un producto
+delimiter//
+create procedure actualizar_stock(in pr_id_producto int, in pr_stock int)
+begin
+update Productos 
+set stock=pr_stock
+where id_producto=pr_id_producto;
+end//
+delimiter;
+
+
+--7. Eliminar un cliente
+delimiter//
+create procedure eliminar_cliente(in c_id_cliente int)
+begin
+delete from Clientes
+where id_cliente=c_id_cliente;
+end//
+delimiter;
+
+
+--8. Mostrar todos los productos
+delimiter//
+create procedure mostrar_productos
+begin
+select * from Productos;
+end//
+delimiter;
+
+
+--9. Buscar una ciudad por nombre
+delimiter//
+create procedure buscar_ciudad(in ci_nombre varchar(50)
+begin
+select * from ciudades
+where ciudad=ci_nombre;
+end//
+delimiter;
+
+--10. Mostrar las ciudades de una provincia
+delimiter//
+create procedure mostrar_ciudades(in ci_id_provincia int)
+begin
+select * from Ciudades
+where id_provincia=ci.id_provincia;
+end//
+delimiter;
